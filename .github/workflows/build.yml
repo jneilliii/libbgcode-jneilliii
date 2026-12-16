@@ -51,6 +51,11 @@ jobs:
         check-latest: true
     - if: ${{ matrix.qemu }}
       uses: docker/setup-qemu-action@v3
+    - name: Workaround for Docker CVE-2026-31431 mitigation breaking i386
+      if: matrix.arch == 'i686'
+      run: |  # https://docs.docker.com/engine/release-notes/29/#known-issues
+        sudo curl -sSfo /etc/docker/seccomp-profile-v0.2.1.json 'https://raw.githubusercontent.com/moby/profiles/seccomp/v0.2.1/seccomp/default.json'
+        echo 'CIBW_CONTAINER_ENGINE=docker; create_args: --security-opt seccomp=/etc/docker/seccomp-profile-v0.2.1.json' >> "$GITHUB_ENV"
     - run: python -m pip install cibuildwheel
     - run: python -m cibuildwheel --archs ${{ matrix.arch }} --output-dir build
       # macOS ARM: Skip Python 3.8 wheels since official Python 3.8 installers on macOS do not support ARM, causing x86_64 builds on ARM host, or tests expect x86_64 wheels when setting CMAKE_OSX_ARCHITECTURES=arm64: https://github.com/pypa/cibuildwheel/issues/2080
