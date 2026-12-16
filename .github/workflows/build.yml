@@ -27,7 +27,7 @@ jobs:
           #- { plat: ubuntu-24.04-arm, arch: s390x, qemu: true }
           # macOS 13 runners are depreacated, macOS 14 and above are ARM
           - { plat: macos-latest, arch: arm64 }
-          #- { plat: macos-13, arch: x86_64 }
+          - { plat: macos-26-intel, arch: x86_64 }
           - { plat: windows-latest, arch: AMD64 }
           - { plat: windows-11-arm, arch: ARM64 }
           # Windows 32-bit builds fail on 64-bit hosts, detecting heatshrink as incompatible 64-bit dependency
